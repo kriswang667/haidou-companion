@@ -1,0 +1,21 @@
+{
+  "name": "haidou-overlay",
+  "productName": "海斗助手",
+  "version": "0.8.3",
+  "private": true,
+  "description": "海斗助手 · 海克斯大乱斗实时悬浮窗 (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:lcu": "node scripts/test-lcu.mjs",
+    "test": "node scripts/test-lcu.mjs && node scripts/test-synergy.mjs && node scripts/test-recognizer.mjs && node scripts/test-items.mjs && node scripts/test-herofit.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "pngjs": "^7.0.0"
+  },
+  "dependencies": {
+    "node-screenshots": "^0.2.9",
+    "tesseract.js": "^7.0.0"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海斗助手 · 悬浮窗</title>
+<link rel="stylesheet" href="assets/overlay.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="titlebar" id="titlebar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 44" aria-hidden="true">
+        <path d="M20 1.5 37 11v22L20 42.5 3 33V11z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M20 9.5 30 15v11l-10 5.5L10 26V15z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".75"/>
+        <circle cx="20" cy="20.5" r="3.2" fill="currentColor"/>
+      </svg>
+      <div class="brand-txt">
+        <strong>海斗助手</strong>
+        <span class="mode-pill" id="modePill">穿透中</span>
+      </div>
+    </div>
+    <div class="win-actions">
+      <button class="wbtn" id="btnMode" title="切换 交互 / 穿透（Alt+X）">交互</button>
+      <button class="wbtn icon" id="btnHide" title="隐藏（Alt+Z 或托盘图标恢复）">–</button>
+      <button class="wbtn icon" id="btnQuit" title="退出">×</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="avatar-wrap empty" id="avatarWrap"><img id="heroAvatar" alt=""></div>
+    <div class="hero-txt">
+      <div class="hero-name" id="heroName">等待识别英雄…</div>
+      <div class="hero-meta" id="heroMeta">进入选人阶段后自动识别</div>
+    </div>
+    <button class="ghost-btn" id="btnChange">换英雄</button>
+  </section>
+
+  <div class="gamebar">
+    <span class="dot" id="connDot"></span>
+    <span class="gamebar-txt" id="connText">等待连接客户端…</span>
+  </div>
+
+  <div class="adminbar" id="adminBar" hidden>
+    <span class="admin-txt" id="adminText">客户端以管理员身份运行，读不到对局数据</span>
+    <button class="admin-btn" id="btnAdmin" title="会弹出一次 Windows 管理员授权，点“是”">以管理员身份重启</button>
+  </div>
+
+  <div class="pickedbar" id="pickedBar" hidden>
+    <span class="picked-label">已选</span>
+    <div class="picked-chips" id="pickedChips"></div>
+    <button class="picked-clear" id="pickedClear" title="清空本局已选记录">清空</button>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab on" data-tab="rec">海克斯推荐</button>
+    <button class="tab" data-tab="cmp">三选一 <span class="badge" id="cmpBadge">0</span></button>
+    <button class="tab" data-tab="items">出装</button>
+    <span class="grow"></span>
+    <div class="rar-chips" id="rarityChips"></div>
+  </nav>
+
+  <main class="panel" id="panelRec">
+    <div id="recList" class="rec-list"></div>
+  </main>
+
+  <main class="panel" id="panelCmp" hidden>
+    <div class="cmp-slots" id="cmpSlots"></div>
+    <div class="cmp-hint" id="cmpHint">把对局里弹出的选项（3 或 4 个）依次放入上面四栏，选出后点「我选了它」记入已选，后续海克斯会和它联动</div>
+    <div class="cmp-results" id="cmpResults"></div>
+  </main>
+
+  <main class="panel" id="panelItems" hidden>
+    <div class="item-guide" id="itemGuide"></div>
+  </main>
+
+  <footer class="foot">
+    <span><kbd>Alt</kbd>+<kbd>X</kbd> 详细面板</span>
+    <span><kbd>Alt</kbd>+<kbd>Z</kbd> 提示显隐</span>
+    <span class="hk-capture"><kbd>Alt</kbd>+<kbd>C</kbd> 截图</span>
+    <span class="grow"></span>
+    <span id="patchMini">PATCH 16.24</span>
+  </footer>
+
+  <div class="modal" id="picker" hidden>
+    <div class="modal-head">
+      <input id="pickerSearch" type="search" placeholder="搜索英雄 / 称号 / 英文 ID" autocomplete="off" spellcheck="false">
+      <button class="ghost-btn" id="pickerClose">关闭</button>
+    </div>
+    <div class="modal-tip">对局中若没识别到英雄，可以手动选一个；选人阶段会自动识别并覆盖手动选择。</div>
+    <div class="pgrid" id="pickerGrid"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="data/meta.js"></script>
+<script src="data/champions.js"></script>
+<script src="data/augments.js"></script>
+<script src="data/synergy.js"></script>
+<script src="data/hero-fit.js"></script>
+<script src="data/items.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/item-engine.js"></script>
+<script src="assets/overlay.js"></script>
+</body>
+</html>

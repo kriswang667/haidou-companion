@@ -1,0 +1,39 @@
+/* 海斗助手 · 游戏内海克斯卡片提示浮层
+   窗口铺满整块屏幕（透明、点击穿透、不进截图），每个提示按识别到的卡片位置绝对定位，
+   因此 3 选 1 和 4 选 1 都能对齐到各自卡片下方；选完后主进程直接隐藏整个窗口。 */
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+body { font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; }
+#badges { position: relative; width: 100%; height: 100%; }
+.pb {
+  position: absolute; box-sizing: border-box; overflow: hidden;
+  padding: 4px 10px 4px; border-radius: 10px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.pb.win {
+  border: 3px solid #ffd98f;
+  background: linear-gradient(180deg, rgba(66, 47, 12, 0.97), rgba(16, 11, 4, 0.97));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85), 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 22px rgba(255, 210, 120, 0.35);
+}
+.pb.alt {
+  border: 2px solid rgba(140, 168, 208, 0.9);
+  background: rgba(6, 10, 18, 0.94);
+}
+.pb-top { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pb-k {
+  flex: none; font-size: 13px; font-weight: 900; letter-spacing: 0.4px;
+  padding: 0 7px; border-radius: 6px; line-height: 1.45;
+}
+.pb.win .pb-k { color: #1b1407; background: linear-gradient(180deg, #ffe9b8, #e6b95e); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+.pb.alt .pb-k { color: #e8f0fb; background: rgba(52, 72, 104, 0.95); font-size: 11.5px; font-weight: 800; }
+.pb-score { margin-left: auto; font-size: 10.5px; font-weight: 700; color: #d5e1f2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+.pb.win .pb-score { color: #ffe2a6; }
+.pb-score b { font-size: 20px; font-weight: 900; letter-spacing: 0.2px; margin-right: 1px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95); }
+.pb.alt .pb-score b { font-size: 17px; color: #f2f7ff; }
+.pb-tier { font-size: 11.5px; color: #d0def0; font-weight: 900; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+.pb.win .pb-tier { color: #ffe2a6; }
+.pb-rs {
+  margin-top: 1px; font-size: 12px; line-height: 1.28; font-weight: 700; color: #ffffff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+.pb.alt .pb-rs { color: #e6eefb; font-weight: 600; font-size: 11.5px; }

@@ -1,0 +1,94 @@
+/* 海斗助手 · 游戏内「选海克斯」提示条
+   只在海克斯选择时出现（选完后主进程隐藏窗口）；透明、置顶、点击穿透 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+body { font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; color: #f3f7fd; -webkit-font-smoothing: antialiased; }
+body.in-browser { background: #232c3a; }
+body.in-browser #hud { width: 1180px; height: auto; margin: 10px auto; }
+
+#hud { width: 100%; padding: 4px 6px; display: flex; flex-direction: column; gap: 5px; }
+#hud > * { flex: none; }
+[hidden] { display: none !important; }
+
+/* 独占全屏警告 */
+.fs-warn {
+  align-self: center; padding: 3px 12px; border-radius: 9px;
+  background: rgba(56, 22, 8, 0.94); border: 1.5px solid #ff9d4a;
+  font-size: 13.5px; font-weight: 700; color: #ffe7cc; white-space: nowrap;
+}
+.fs-warn b { color: #ffd166; font-weight: 900; }
+
+.pick-box {
+  background: rgba(6, 10, 18, 0.94);
+  border: 2px solid rgba(132, 162, 208, 0.78);
+  border-radius: 12px;
+  padding: 5px 9px 5px;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.95);
+}
+
+/* 顶部：标题 + 英雄 + 已选 */
+.pk-h { display: flex; align-items: center; gap: 6px; padding: 0 2px 2px; white-space: nowrap; overflow: hidden; }
+.pk-title {
+  flex: none; font-size: 12.5px; font-weight: 900; letter-spacing: 0.5px; color: #1b1407;
+  background: linear-gradient(180deg, #ffe6ab, #e2b869); padding: 0 8px; border-radius: 6px; line-height: 1.5;
+}
+.pk-hero { flex: none; font-size: 12.5px; font-weight: 800; color: #f3f7fd; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+.pk-picked { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; overflow: hidden; }
+.pk-pk-lab { flex: none; font-size: 11px; font-weight: 800; color: #8fe0d8; }
+.pk-chip {
+  display: inline-flex; align-items: center; gap: 3px; padding: 0 7px 0 2px; border-radius: 99px;
+  font-size: 11.5px; font-weight: 800; color: #d8f2ef; background: rgba(67, 207, 199, 0.16); border: 1.5px solid rgba(67, 207, 199, 0.55);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pk-chip img { width: 15px; height: 15px; border-radius: 4px; flex: none; }
+.pk-hint { flex: none; margin-left: auto; font-size: 10px; font-weight: 700; color: #9db0c9; }
+
+/* 选项列：3 个或 4 个自适应等宽 */
+.pk-cards { display: flex; align-items: stretch; gap: 7px; }
+.oc {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px;
+  padding: 4px 7px 4px 6px; border-radius: 9px;
+  background: rgba(13, 21, 36, 0.92); border: 2px solid rgba(118, 148, 192, 0.55);
+}
+.oc.win {
+  background: linear-gradient(180deg, rgba(62, 46, 16, 0.96), rgba(15, 22, 35, 0.96));
+  border-color: #ffd98f;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 210, 120, 0.28);
+}
+.oc-ico { width: 34px; height: 34px; border-radius: 8px; border: 2px solid rgba(132, 162, 208, 0.7); flex: none; }
+.oc.win .oc-ico { border-color: #ffd98f; }
+.oc-body { flex: 1; min-width: 0; }
+.oc-l1 { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.oc-nm { font-size: 13.5px; font-weight: 800; color: #eef4fc; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+.oc.win .oc-nm { color: #fff7e2; }
+.oc-rar { flex: none; font-size: 9px; font-weight: 800; line-height: 1.5; padding: 0 4px; border-radius: 4px; border: 1.5px solid; }
+.rar-白银 { color: #e2e9f3; border-color: #9daec4; background: rgba(150, 168, 192, 0.22); }
+.rar-黄金 { color: #ffe2a6; border-color: #c59a4c; background: rgba(216, 178, 106, 0.24); }
+.rar-棱彩 { color: #f1dcff; border-color: #a97be0; background: rgba(164, 116, 214, 0.28); }
+.oc-tier { flex: none; font-size: 9px; font-weight: 900; color: #a6eee6; background: rgba(67, 207, 199, 0.2); border: 1.5px solid rgba(67, 207, 199, 0.55); border-radius: 4px; padding: 0 4px; line-height: 1.45; }
+.oc-l2 { display: flex; align-items: center; gap: 5px; margin-top: 1px; white-space: nowrap; }
+.oc-win {
+  flex: none; font-size: 11px; font-weight: 900; color: #1b1407; padding: 0 5px; border-radius: 5px; line-height: 1.45;
+  background: linear-gradient(180deg, #ffe9b8, #e6b95e); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+.oc-alt { flex: none; font-size: 10px; font-weight: 800; color: #d5e1f2; padding: 0 5px; border-radius: 5px; line-height: 1.45; background: rgba(52, 72, 104, 0.9); }
+.oc-sc { margin-left: auto; font-size: 10px; font-weight: 700; color: #c6d4e6; }
+.oc-sc b { font-size: 18px; font-weight: 900; margin-right: 1px; color: #f2f7ff; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.9); }
+.oc.win .oc-sc b { color: #ffe2a6; }
+.oc-rs {
+  margin-top: 0; font-size: 11px; font-weight: 600; line-height: 1.3; color: #d5e1f2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+.oc.win .oc-rs { color: #ffffff; font-weight: 800; }
+
+/* 底部：下一件出装 */
+.pk-foot {
+  display: flex; align-items: center; gap: 5px; margin-top: 3px; padding: 3px 3px 0;
+  border-top: 1px solid rgba(52, 72, 104, 0.85); white-space: nowrap; overflow: hidden;
+}
+.pf-k { flex: none; font-size: 11px; font-weight: 800; color: #a6eee6; }
+.pk-foot img { width: 19px; height: 19px; border-radius: 6px; border: 1.5px solid rgba(67, 207, 199, 0.7); flex: none; }
+.pf-nm { font-size: 12.5px; font-weight: 800; color: #fff3d9; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+.pf-price { font-size: 11px; font-weight: 800; color: #ffe2a6; }
+.pf-gold { font-size: 11px; font-weight: 700; color: #cfe0f3; }
+.pf-rs { font-size: 11px; font-weight: 600; color: #a9bad2; overflow: hidden; text-overflow: ellipsis; }

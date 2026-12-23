@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#1a1c22"/>
+      <stop offset="0.55" stop-color="#101116"/>
+      <stop offset="1" stop-color="#08090c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.44" r="0.46">
+      <stop offset="0" stop-color="#8f7bff" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#4ea6ff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fff3d2"/>
+      <stop offset="0.45" stop-color="#e8c584"/>
+      <stop offset="1" stop-color="#b98b4c"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cf4ff"/>
+      <stop offset="0.5" stop-color="#b98cff"/>
+      <stop offset="1" stop-color="#ff9ad8"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆角底板：哑光深色 -->
+  <rect x="10" y="10" width="236" height="236" rx="60" fill="url(#bg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="60" fill="url(#halo)"/>
+  <rect x="12" y="12" width="232" height="232" rx="58" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+
+  <!-- 水晶线稿：极细金线 + 少量棱彩点缀 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 外轮廓 -->
+    <path d="M128 40 L170 76 L170 164 L128 218 L86 164 L86 76 Z" stroke="url(#gold)" stroke-width="5.5"/>
+    <!-- 内部棱线（极细） -->
+    <path d="M86 76 L128 100 L170 76" stroke="url(#gold)" stroke-width="3" opacity="0.85"/>
+    <path d="M86 164 L128 150 L170 164" stroke="url(#gold)" stroke-width="3" opacity="0.55"/>
+    <path d="M128 100 L128 150" stroke="url(#prism)" stroke-width="3.6" opacity="0.95"/>
+    <!-- 棱彩点缀：两侧短斜线 -->
+    <path d="M128 40 L128 100" stroke="url(#gold)" stroke-width="3" opacity="0.8"/>
+    <path d="M128 150 L128 218" stroke="url(#gold)" stroke-width="3" opacity="0.5"/>
+  </g>
+  <!-- 中心小菱形高光 -->
+  <path d="M128 116 L133 125 L128 134 L123 125 Z" fill="#fff6e2" opacity="0.95"/>
+
+  <!-- 星光：细线十字 -->
+  <g stroke="#ffe9bd" stroke-linecap="round">
+    <path d="M196 58 V80 M185 69 H207" stroke-width="3.2" opacity="0.92"/>
+    <path d="M62 180 V194 M55 187 H69" stroke-width="2.4" opacity="0.6"/>
+  </g>
+  <circle cx="64" cy="72" r="2.6" fill="#ffe9bd" opacity="0.8"/>
+</svg>
